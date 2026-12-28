@@ -1,0 +1,53 @@
+apiVersion: backstage.io/v1alpha1
+kind: System
+metadata:
+  name: sega
+  description: "Platform energi gedung dan IoT"
+spec:
+  owner: tim-sega
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: sega-app
+  description: "Pemantauan gedung, analitik energi, dan perawatan (web, Android, API)"
+  annotations:
+    github.com/project-slug: PT-Perkasa-Pilar-Utama/SEGA
+    backstage.io/source-location: url:https://github.com/PT-Perkasa-Pilar-Utama/SEGA/
+spec:
+  type: service
+  lifecycle: production
+  owner: tim-sega
+  system: sega
+  dependsOn:
+    - component:default/bas-iot-gateway
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: bas-iot-gateway
+  description: "Gateway cloud penghubung SEGA dan edge gateway lewat MQTT"
+  annotations:
+    github.com/project-slug: PT-Perkasa-Pilar-Utama/BAS-IoT-Gateway
+    backstage.io/source-location: url:https://github.com/PT-Perkasa-Pilar-Utama/BAS-IoT-Gateway/
+spec:
+  type: service
+  lifecycle: production
+  owner: tim-sega
+  system: sega
+  dependsOn:
+    - component:default/iot-gateway-middleware
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: iot-gateway-middleware
+  description: "Edge gateway untuk perangkat Modbus dan Zigbee"
+  annotations:
+    github.com/project-slug: PT-Perkasa-Pilar-Utama/IoT-Gateway-Middleware
+    backstage.io/source-location: url:https://github.com/PT-Perkasa-Pilar-Utama/IoT-Gateway-Middleware/
+spec:
+  type: service
+  lifecycle: production
+  owner: tim-sega
+  system: sega
