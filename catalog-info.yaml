@@ -4,7 +4,7 @@ metadata:
   name: sega
   description: "Platform energi gedung dan IoT"
 spec:
-  owner: tim-sega
+  owner: faris
 ---
 apiVersion: backstage.io/v1alpha1
 kind: Component
@@ -17,7 +17,7 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: tim-sega
+  owner: faris
   system: sega
   dependsOn:
     - component:default/bas-iot-gateway
@@ -33,7 +33,7 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: tim-sega
+  owner: faris
   system: sega
   dependsOn:
     - component:default/iot-gateway-middleware
@@ -49,5 +49,5 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: tim-sega
+  owner: faris
   system: sega
